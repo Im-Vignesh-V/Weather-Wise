@@ -12,9 +12,21 @@
   --cloudy-weather: linear-gradient(120deg, #83a4d4, #b6fbff);
 }
 
-html,
-body {
+.primary {
   background: var(--primary-color);
+  background-repeat: no-repeat;
+}
+
+.clear {
+  background: var(--sunny-weather);
+  background-repeat: no-repeat;
+}
+.cloud {
+  background: var(--cloudy-weather);
+  background-repeat: no-repeat;
+}
+.rain {
+  background: var(--rainy-weather);
   background-repeat: no-repeat;
 }
 
@@ -227,8 +239,9 @@ body {
 .section-two {
   width: 90%;
   background-color: white;
-  margin: 0 auto;
+  margin: 1rem auto;
   border-radius: 1rem;
+  padding: 0 0 1rem 0;
 }
 
 .section-two-top-container {
@@ -342,7 +355,7 @@ body {
 }
 
 .other-weather-bottom-info-container {
-  font-size: 1.7rem;
+  font-size: 1.5rem;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -356,9 +369,6 @@ body {
   }
   .section-two-top-container {
     padding: 1rem 2rem;
-  }
-
-  .city-info-container {
   }
   .city-name {
     font-size: 2.5rem;
@@ -377,15 +387,16 @@ body {
 
   .temperature-weather-container {
     width: 50%;
+    gap: 1rem;
   }
   .weather-condition-image-container {
-    width: 40%;
+    width: 30%;
     display: flex;
     justify-content: center;
     align-items: center;
   }
   .temperature-info {
-    font-size: 3rem;
+    font-size: 2.2rem;
   }
 
   .other-weather-top-info-container {

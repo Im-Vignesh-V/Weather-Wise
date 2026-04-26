@@ -1,11 +1,25 @@
+// Search bar functionality
+let currentTemp = 0;
+let feelsLikeTemp = 0;
+let isCelsius = true;
 let KEY = "18bde913dd3fe50bf4c2465b5d2fa7ae";
 let maxContent = 3;
-// Search bar functionality
-
+let html = document.querySelector("html");
 let input = document.querySelector("#search-city-input");
 let searchButton = document.querySelector(".search-city-button");
 let recentDropdown = document.querySelector(".recent-searches-content");
+let city = document.querySelector(".city-name");
+let country = document.querySelector(".city-country");
+let mainTemperature = document.querySelector(".temperature-info");
+let currentDate = document.querySelector(".day-date");
+let weatherCondition = document.querySelector(".weather-info");
+let feelsLike = document.querySelector(".feels-like");
+let humidity = document.querySelector(".humidity");
+let windSpeed = document.querySelector(".wind-speed");
+let pressure = document.querySelector(".pressure");
+let weatherConditionImage = document.querySelector("#weather-condition-image");
 
+let tempToggleButton = document.querySelector(".temperature-toggle");
 document.addEventListener("DOMContentLoaded", () => {
   renderSearches();
 });
@@ -15,14 +29,15 @@ input.addEventListener("input", () => {
   searchButton.disabled = input.value.trim() === "";
 });
 
+let cityName;
+
 // function to extract data when clicked search
 searchButton.addEventListener("click", async () => {
-  let cityName = input.value.trim();
+  cityName = input.value.trim();
 
   await fetchData(cityName);
   clearInput();
 });
-
 // fetchData() function
 async function fetchData(city) {
   try {
@@ -46,6 +61,61 @@ async function fetchData(city) {
 // function to update data in UI
 function updateData(data) {
   console.log(data);
+
+  city.textContent = data.name;
+
+  country.textContent = data.sys.country;
+
+  let dayDate = createDate(data);
+  currentDate.textContent = dayDate;
+
+  currentTemp = data.main.temp;
+  weatherCondition.textContent = data.weather[0].main;
+  updateWeatherImage(data.weather[0].main);
+  feelsLikeTemp = data.main.feels_like;
+  console.log(feelsLikeTemp);
+  tempToggle();
+  humidity.textContent = `${data.main.humidity} %`;
+
+  windSpeed.textContent = `${data.wind.speed} m/s`;
+
+  pressure.textContent = `${data.main.pressure} hPa`;
+}
+
+// function to update the image based on weather condition
+function updateWeatherImage(data) {
+  console.log(data);
+  if (data == "Clouds") {
+    weatherConditionImage.setAttribute("src", "./src/img/Clouds.jpg");
+    html.classList.remove("clear");
+    html.classList.remove("rain");
+    html.classList.remove("primary");
+    html.classList.add("cloud");
+  } else if (data == "Clear") {
+    weatherConditionImage.setAttribute("src", "./src/img/ClearSky.jpg");
+    html.classList.add("clear");
+    html.classList.remove("rain");
+    html.classList.remove("primary");
+    html.classList.remove("cloud");
+  } else if (data == "Rain") {
+    weatherConditionImage.setAttribute("src", "./src/img/Rain.jpg");
+    html.classList.remove("clear");
+    html.classList.add("rain");
+    html.classList.remove("primary");
+    html.classList.remove("cloud");
+  }
+}
+
+// function to get formatted date from API object
+function createDate(data) {
+  let date = new Date(data.dt * 1000);
+  let formattedDate = date.toLocaleString("en-in", {
+    weekday: "long",
+    month: "long",
+    day: "numeric",
+    year: "numeric",
+  });
+  return formattedDate;
 }
 
 // function to clear input value
@@ -124,4 +194,23 @@ recentDropdown.addEventListener("click", async (e) => {
     let city = e.target.textContent;
     await fetchData(city);
   }
+});
+
+// function to convert Celsius to farenheit
+
+function tempToggle() {
+  if (isCelsius) {
+    mainTemperature.textContent = `${currentTemp} °C`;
+    feelsLike.textContent = `${feelsLikeTemp} °C`;
+  } else {
+    let tempInFareheit = Math.round((currentTemp * 9) / 5 + 32);
+    let feelsLikeTempInF = Math.round((feelsLikeTemp * 9) / 5 + 32);
+    mainTemperature.textContent = `${tempInFareheit} °F`;
+    feelsLike.textContent = `${feelsLikeTempInF} °F`;
+  }
+}
+
+tempToggleButton.addEventListener("click", () => {
+  isCelsius = !isCelsius;
+  tempToggle();
 });
