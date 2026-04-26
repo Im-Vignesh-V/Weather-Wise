@@ -109,8 +109,8 @@ body {
 }
 
 .recent-searches-dropdown {
-  width: 60%;
-  min-wdith: 250px;
+  width: 50%;
+  min-wdith: 150px;
   display: flex;
   padding: 0.7rem;
   align-items: center;
@@ -118,6 +118,50 @@ body {
   background-color: white;
   border-radius: 1rem;
   gap: 1rem;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.recent-searches-dropdown i {
+  transition: all 0.3s ease;
+}
+
+.recent-searches-dropdown.active i {
+  transform: rotate(180deg);
+}
+
+.recent-searches-content {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition:
+    max-height 0.4s ease,
+    opacity 0.3s ease;
+  background: white;
+  border-radius: 1rem;
+  margin-top: 0.5rem;
+  padding: 0 0.7rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+.recent-searches-content p {
+  margin: 1rem auto;
+  width: 100%;
+  padding: 1rem 1rem;
+  cursor: pointer;
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.recent-searches-dropdown.active + .recent-searches-content {
+  max-height: 200px; /* adjust based on content */
+  opacity: 1;
+  padding: 0.7rem;
 }
 
 /* responsive design - section - one */
@@ -150,6 +194,21 @@ body {
   }
 
   .recent-searches-dropdown {
-    width: 30%;
+    width: 20%;
+  }
+
+  .recent-searches-content {
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    width: 20%;
+    transition:
+      max-height 0.4s ease,
+      opacity 0.3s ease;
+    background: white;
+    border-radius: 1rem;
+    margin-top: 0.5rem;
+    padding: 0 0.7rem;
+    font-size: 0.8rem;
   }
 }
