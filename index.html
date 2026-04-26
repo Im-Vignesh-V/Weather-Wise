@@ -6,6 +6,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Weather Wise</title>
     <link rel="stylesheet" href="style.css">
+    <!-- Font awesome CDN for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
 </head>
 
 <body>
@@ -15,6 +19,22 @@
             <h1 class="heading">Weather Forecast</h1>
             <p class="sub-heading">Get accurate weather information for any city</p>
         </header>
+
+        <section class="section-one">
+            <div class="search-panel">
+                <div class="search-panel-top">
+                    <input type="text" id="search-city-input" placeholder="City name...">
+                    <button class="search-city-button" disabled>Search</button>
+                    <div class="current-location-button"><i class="fa-solid fa-location-dot"></i></div>
+                </div>
+                <div class="search-panel-bottom">
+                    <div class="recent-searches-dropdown">
+                        <p>Recent searches</p>
+                        <i class="fa-solid fa-angle-up"></i>
+                    </div>
+                </div>
+            </div>
+        </section>
     </main>
 
     <script src="script.js"></script>

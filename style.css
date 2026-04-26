@@ -3,7 +3,7 @@
   margin: 0;
   box-sizing: border-box;
   font-family: "Inter", sans-serif;
-  background-color: transparent;
+  overflow: hidden;
 }
 
 :root {
@@ -25,7 +25,6 @@ body {
 
 /* Heading */
 .header {
-  border: 2px solid black;
   margin: 1rem 0;
   color: white;
   padding: 1rem;
@@ -33,6 +32,7 @@ body {
   justify-content: center;
   align-items: center;
   flex-direction: column;
+  margin-bottom: 1rem;
 }
 
 .heading {
@@ -52,5 +52,98 @@ body {
 
   .sub-heading {
     font-size: 1rem;
+  }
+}
+
+/* Section-1 Searchbar , search button , current location, recent searches */
+
+.section-one {
+  width: 100%;
+}
+
+.search-panel {
+  width: 100%;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.search-panel-top {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+#search-city-input {
+  padding: 0.6rem 0.6rem 0.6rem 1rem;
+  font-size: 1rem;
+  outline: none;
+  border: none;
+  border-radius: 1rem;
+}
+
+.search-city-button {
+  padding: 0.6rem;
+  font-size: 1rem;
+  border: none;
+  border-radius: 1rem;
+}
+
+.current-location-button {
+  padding: 0.6rem;
+  background-color: rgb(24, 169, 24);
+  color: white;
+  border-radius: 1rem;
+}
+
+.search-panel-bottom {
+  width: 100%;
+}
+
+.recent-searches-dropdown {
+  width: 60%;
+  min-wdith: 250px;
+  display: flex;
+  padding: 0.7rem;
+  align-items: center;
+  justify-content: center;
+  background-color: white;
+  border-radius: 1rem;
+  gap: 1rem;
+}
+
+/* responsive design - section - one */
+
+@media (min-width: 600px) {
+  .search-panel-top {
+    width: 60%;
+    margin: 1rem auto;
+  }
+
+  #search-city-input {
+    padding: 1rem 1rem 1rem 1.6rem;
+    flex: 1;
+    font-size: 1.2rem;
+  }
+
+  .search-city-button {
+    padding: 1rem 2rem;
+    font-size: 1.2rem;
+  }
+
+  .current-location-button {
+    padding: 1rem 2rem;
+    font-size: 1.5rem;
+  }
+
+  .search-panel-bottom {
+    width: 60%;
+    margin: 0 auto;
+  }
+
+  .recent-searches-dropdown {
+    width: 30%;
   }
 }
