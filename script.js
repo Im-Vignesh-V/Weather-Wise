@@ -18,7 +18,6 @@ searchButton.addEventListener("click", async () => {
 });
 
 // fetchData() function
-
 async function fetchData(city) {
   try {
     let rawData = await fetch(
@@ -45,4 +44,32 @@ function updateData(data) {
 // function to clear input value
 function clearInput() {
   input.value = "";
+}
+
+// Current Location logic
+
+let currentLocationButton = document.querySelector(".current-location-button");
+
+currentLocationButton.addEventListener("click", () => {
+  navigator.geolocation.getCurrentPosition(
+    (position) => {
+      let lon = position.coords.longitude;
+      let lat = position.coords.latitude;
+
+      fetchLocation(lon, lat);
+    },
+    (error) => {
+      console.log(error.message);
+    },
+  );
+});
+
+// fetch location using longitute and latitude
+async function fetchLocation(lon, lat) {
+  let rawData = await fetch(
+    `https://api.openweathermap.org/data/2.5/weather?lat=${lat}&lon=${lon}&appid=${KEY}&units=metric`,
+  );
+
+  currentLocation = await rawData.json();
+  updateData(currentLocation);
 }
