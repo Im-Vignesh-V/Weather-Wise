@@ -3,7 +3,6 @@
   margin: 0;
   box-sizing: border-box;
   font-family: "Inter", sans-serif;
-  overflow: hidden;
 }
 
 :root {
@@ -150,7 +149,7 @@ body {
 .recent-searches-content p {
   margin: 1rem auto;
   width: 100%;
-  padding: 1rem 1rem;
+  padding: 0.5rem;
   cursor: pointer;
   text-align: center;
   display: flex;
@@ -210,5 +209,186 @@ body {
     margin-top: 0.5rem;
     padding: 0 0.7rem;
     font-size: 0.8rem;
+  }
+
+  .recent-searches-content p {
+    padding: 0.5rem 0;
+  }
+
+  .recent-searches-dropdown.active + .recent-searches-content {
+    max-height: 300px; /* adjust based on content */
+    opacity: 1;
+    padding: 0.7rem;
+  }
+}
+
+/* Section-2 weather information and Celsius and farenheit toggle */
+
+.section-two {
+  width: 90%;
+  background-color: white;
+  margin: 0 auto;
+  border-radius: 1rem;
+}
+
+.section-two-top-container {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 1rem;
+}
+
+.city-info-container {
+  padding: 1.5rem 0;
+}
+
+.city-name {
+  font-size: 1.9rem;
+}
+
+.city-country {
+  display: block;
+  color: rgb(82, 82, 82);
+  margin-bottom: 0.6rem;
+}
+
+.day-date {
+  font-size: 0.8rem;
+  font-weight: bold;
+}
+
+.temperature-toggle {
+  width: 100%;
+  height: 100%;
+  padding: 0.8rem 1.2rem;
+  border-radius: 1rem;
+  background: var(--primary-color);
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 1.2rem;
+}
+
+.section-two-bottom-container {
+  padding: 0 1rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.temperature-weather-container {
+  width: 100%;
+  display: flex;
+}
+
+.weather-condition-image-container {
+  width: 50%;
+}
+
+.weather-condition-image-container img {
+  max-width: 100%;
+}
+
+.temperature-weather-info-container {
+  width: 50%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.temperature-info-container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 2rem;
+  font-weight: bold;
+  margin-bottom: 0.4rem;
+}
+
+.weather-info-container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: rgb(82, 82, 82);
+}
+
+.other-weather-info-container-grid {
+  display: grid;
+  width: 100%;
+  gap: 1rem;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+}
+.other-weather-info-container-grid-item {
+  width: 100%;
+  height: 7rem;
+  border-radius: 1rem;
+  padding: 1rem;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.other-weather-top-info-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  color: #2a5298;
+  font-weight: bold;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+}
+
+.other-weather-bottom-info-container {
+  font-size: 1.7rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: bold;
+}
+
+/* Section-2 responsive design */
+@media (min-width: 600px) {
+  .section-two {
+    width: 60%;
+  }
+  .section-two-top-container {
+    padding: 1rem 2rem;
+  }
+
+  .city-info-container {
+  }
+  .city-name {
+    font-size: 2.5rem;
+  }
+  .city-country {
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+  }
+  .day-date {
+    font-size: 1rem;
+  }
+
+  .section-two-bottom-container {
+    flex-direction: row;
+  }
+
+  .temperature-weather-container {
+    width: 50%;
+  }
+  .weather-condition-image-container {
+    width: 40%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .temperature-info {
+    font-size: 3rem;
+  }
+
+  .other-weather-top-info-container {
+    font-size: 1rem;
   }
 }

@@ -105,7 +105,6 @@ function saveToStorage(city) {
 }
 
 // function to render searches from local storage
-
 function renderSearches() {
   let searches = JSON.parse(localStorage.getItem("searches")) || [];
 
