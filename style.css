@@ -431,6 +431,7 @@
 .s-3-info-grid-item {
   margin-bottom: 1rem;
   background-color: white;
+  border-radius: 1rem;
 }
 
 .s-3-grid-item-header-container {

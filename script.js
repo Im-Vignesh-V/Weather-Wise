@@ -18,6 +18,7 @@ let humidity = document.querySelector(".humidity");
 let windSpeed = document.querySelector(".wind-speed");
 let pressure = document.querySelector(".pressure");
 let weatherConditionImage = document.querySelector("#weather-condition-image");
+let fiveDayWeatherContainer = document.querySelector(".s-3-info-grid");
 
 let tempToggleButton = document.querySelector(".temperature-toggle");
 document.addEventListener("DOMContentLoaded", () => {
@@ -36,6 +37,7 @@ searchButton.addEventListener("click", async () => {
   cityName = input.value.trim();
 
   await fetchData(cityName);
+  await getForecast(cityName);
   clearInput();
 });
 // fetchData() function
@@ -55,13 +57,12 @@ async function fetchData(city) {
     saveToStorage(data.name);
   } catch (err) {
     console.log(err.message);
+    return;
   }
 }
 
 // function to update data in UI
 function updateData(data) {
-  console.log(data);
-
   city.textContent = data.name;
 
   country.textContent = data.sys.country;
@@ -73,7 +74,6 @@ function updateData(data) {
   weatherCondition.textContent = data.weather[0].main;
   updateWeatherImage(data.weather[0].main);
   feelsLikeTemp = data.main.feels_like;
-  console.log(feelsLikeTemp);
   tempToggle();
   humidity.textContent = `${data.main.humidity} %`;
 
@@ -84,7 +84,6 @@ function updateData(data) {
 
 // function to update the image based on weather condition
 function updateWeatherImage(data) {
-  console.log(data);
   if (data == "Clouds") {
     weatherConditionImage.setAttribute("src", "./src/img/Clouds.jpg");
     html.classList.remove("clear");
@@ -148,6 +147,7 @@ async function fetchLocation(lon, lat) {
   );
 
   currentLocation = await rawData.json();
+  await getForecast(currentLocation.name);
   updateData(currentLocation);
 }
 
@@ -193,6 +193,7 @@ recentDropdown.addEventListener("click", async (e) => {
   if (e.target.classList.contains("recent-search")) {
     let city = e.target.textContent;
     await fetchData(city);
+    await getForecast(city);
   }
 });
 
@@ -214,3 +215,94 @@ tempToggleButton.addEventListener("click", () => {
   isCelsius = !isCelsius;
   tempToggle();
 });
+
+// 5 day weather Forecast
+
+async function getForecast(city) {
+  console.log(city);
+  try {
+    let rawData = await fetch(
+      `https://api.openweathermap.org/data/2.5/forecast?q=${city}&appid=${KEY}&units=metric`,
+    );
+
+    let data = await rawData.json();
+    let fiveDayWeather = fiveDayForecast(data);
+  } catch (err) {
+    console.log(err.message);
+  }
+}
+
+function fiveDayForecast(data) {
+  fiveDayWeatherContainer.innerHTML = "";
+  console.log(data);
+  let fiveDayData = data.list.filter((item) => {
+    return item.dt_txt.includes("12:00:00");
+  });
+  console.log(fiveDayData);
+  fiveDayData.forEach((day) => {
+    let date = new Date(day.dt * 1000);
+
+    let formattedDate = date.toLocaleDateString("en-IN", {
+      weekday: "short",
+      month: "short",
+      day: "numeric",
+    });
+
+    let mainTemp = day.main.temp;
+    let windSpeed = day.wind.speed;
+    let humidity = day.main.humidity;
+
+    fiveDayWeatherContainer.innerHTML += `
+    <div class="s-3-info-grid-item">
+                    <div class="s-3-grid-item-header-container">
+                        <p class="s-3-grid-item-header">${formattedDate}</p>
+                    </div>
+
+                    <div class="s-3-grid-item-info-container">
+                        <div class="s-3-grid-item-info-div">
+                            <div class="s-3-grid-item-icon-div">
+                                <i class="fa-solid fa-temperature-full"></i>
+                            </div>
+                            <div class="s-3-grid-item-single-info-container">
+                                <div class="s-3-grid-item-single-info-header-div">
+                                    <p class="s-3-grid-item-single-info-header">Temperature</p>
+                                </div>
+                                <div class="s-3-grid-item-single-info-div">
+                                    <p class="s-3-grid-item-single-info">${mainTemp}°C</p>
+                                </div>
+                            </div>
+
+                        </div>
+                        <div class="s-3-grid-item-info-div">
+                            <div class="s-3-grid-item-icon-div">
+                                <i class="fa-solid fa-wind"></i>
+                            </div>
+                            <div class="s-3-grid-item-single-info-container">
+                                <div class="s-3-grid-item-single-info-header-div">
+                                    <p class="s-3-grid-item-single-info-header">Wind Speed</p>
+                                </div>
+                                <div class="s-3-grid-item-single-info-div">
+                                    <p class="s-3-grid-item-single-info">${windSpeed} m/s</p>
+                                </div>
+                            </div>
+
+                        </div>
+                        <div class="s-3-grid-item-info-div">
+                            <div class="s-3-grid-item-icon-div">
+                                <i class="fa-solid fa-droplet"></i>
+                            </div>
+                            <div class="s-3-grid-item-single-info-container">
+                                <div class="s-3-grid-item-single-info-header-div">
+                                    <p class="s-3-grid-item-single-info-header">Humidity</p>
+                                </div>
+                                <div class="s-3-grid-item-single-info-div">
+                                    <p class="s-3-grid-item-single-info">${humidity}%</p>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+    `;
+  });
+}
