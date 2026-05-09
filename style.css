@@ -403,3 +403,13 @@
     font-size: 1rem;
   }
 }
+
+/* section-3 5 day weather forecast */
+
+.section-three {
+  width: 90%;
+  background-color: white;
+  margin: 1rem auto;
+  border-radius: 1rem;
+  padding: 0 0 1rem 0;
+}
