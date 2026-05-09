@@ -406,10 +406,80 @@
 
 /* section-3 5 day weather forecast */
 
+.section-three-header-container {
+  width: 90%;
+  margin: 2rem auto;
+  color: white;
+  font-weight: bold;
+  font-size: 1.3rem;
+}
+
 .section-three {
   width: 90%;
-  background-color: white;
   margin: 1rem auto;
   border-radius: 1rem;
   padding: 0 0 1rem 0;
+}
+
+.s-3-info-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: auto;
+  padding: 0.5rem;
+}
+
+.s-3-info-grid-item {
+  margin-bottom: 1rem;
+  background-color: white;
+}
+
+.s-3-grid-item-header-container {
+  font-size: 1.2rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: bold;
+  margin: 1.5rem 0;
+  color: #1e3c72;
+}
+
+.s-3-grid-item-info-container {
+  padding-left: 1rem;
+}
+
+.s-3-grid-item-info-div {
+  display: flex;
+}
+
+.s-3-grid-item-icon-div {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-right: 0.5rem;
+}
+.s-3-grid-item-icon-div i {
+  display: block;
+  font-size: 1.5rem;
+  color: orangered;
+}
+
+.s-3-grid-item-single-info-container {
+  width: 100%;
+  padding: 0.5rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.s-3-grid-item-single-info-header-div {
+  margin: 0.5rem 0;
+  font-size: 1rem;
+  color: #1e3c72;
+  font-weight: bold;
+}
+
+.s-3-grid-item-single-info-div {
+  margin: 0.5rem 0;
+  font-size: 1.3rem;
+  color: #1e3c72;
+  font-weight: bold;
 }
