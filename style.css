@@ -484,3 +484,21 @@
   color: #1e3c72;
   font-weight: bold;
 }
+
+/* section 3 responsive design */
+
+@media (min-width: 600px) {
+  .section-three-header-container {
+    width: 60%;
+    font-size: 1.7rem;
+  }
+
+  .section-three {
+    width: 60%;
+  }
+
+  .s-3-info-grid {
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1rem;
+  }
+}
